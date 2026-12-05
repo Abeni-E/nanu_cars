@@ -1,0 +1,6 @@
+{
+  "name": "Horizon Auto Imports",
+  "description": "Trusted vehicle importer and dealership offering inspected imported cars with transparent ETB pricing and full buyer support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
