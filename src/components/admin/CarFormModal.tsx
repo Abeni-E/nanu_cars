@@ -1,4 +1,4 @@
-import {ArrowUp, Trash2, Upload, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, ArrowUp, Plus, Trash2, Upload, X} from 'lucide-react';
 import {type ChangeEvent, type FormEvent, useEffect, useState} from 'react';
 import {uploadCarImages} from '../../lib/supabase';
 import {
@@ -7,6 +7,7 @@ import {
   type CarStatus,
   CONDITIONS,
   FUEL_TYPES,
+  isSafeImageUrl,
   TRANSMISSIONS,
 } from '../../types/database';
 import {CarImage} from '../CarImage';
@@ -32,8 +33,10 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
   const [description, setDescription] = useState('');
   const [featuresText, setFeaturesText] = useState('');
   const [images, setImages] = useState<string[]>([]);
+  const [imageUrlInput, setImageUrlInput] = useState('');
 
   const [uploadingImages, setUploadingImages] = useState(false);
+  const [uploadingCount, setUploadingCount] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -70,6 +73,7 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
       setFeaturesText('');
       setImages([]);
     }
+    setImageUrlInput('');
   }, [isOpen, editingCar]);
 
   if (!isOpen) return null;
@@ -82,6 +86,7 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
     e.target.value = '';
     setError(null);
     setUploadingImages(true);
+    setUploadingCount(files.length);
 
     try {
       const urls = await uploadCarImages(files);
@@ -90,7 +95,20 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
       setError(err instanceof Error ? err.message : 'Failed to upload image(s).');
     } finally {
       setUploadingImages(false);
+      setUploadingCount(0);
     }
+  };
+
+  const handleAddImageUrl = () => {
+    const trimmed = imageUrlInput.trim();
+    if (!trimmed) return;
+    if (!isSafeImageUrl(trimmed)) {
+      setError('Enter a valid http(s) or local asset image URL.');
+      return;
+    }
+    setError(null);
+    setImages((prev) => [...prev, trimmed]);
+    setImageUrlInput('');
   };
 
   const removeImage = (index: number) => {
@@ -103,6 +121,17 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
       const copy = [...prev];
       const [selected] = copy.splice(index, 1);
       return [selected, ...copy];
+    });
+  };
+
+  const moveImage = (index: number, direction: -1 | 1) => {
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= images.length) return;
+    setImages((prev) => {
+      const copy = [...prev];
+      const [item] = copy.splice(index, 1);
+      copy.splice(targetIndex, 0, item);
+      return copy;
     });
   };
 
@@ -203,17 +232,26 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
 
           {/* Multiple Image Upload */}
           <div>
-            <label className="block text-xs font-semibold text-[var(--color-ink)] mb-2">
-              Vehicle Photos (uploaded to Supabase Storage &ldquo;car-images&rdquo;)
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <label className="block text-xs font-semibold text-[var(--color-ink)]">
+                Vehicle Photos — Upload Multiple Pictures
+              </label>
+              <span className="text-xs font-medium text-[var(--color-muted)] tabular-nums">
+                {images.length} {images.length === 1 ? 'photo' : 'photos'} attached
+              </span>
+            </div>
 
             <label className="flex flex-col items-center justify-center w-full border-2 border-dashed border-[var(--color-sky-deep)] bg-[var(--color-cloudy)] hover:bg-[var(--color-sky-tint)] rounded-xl py-5 px-4 cursor-pointer transition-colors">
               <Upload className="w-5 h-5 text-[var(--color-ink)] mb-1.5" aria-hidden="true" />
               <span className="text-sm font-semibold text-[var(--color-ink)]">
-                {uploadingImages ? 'Uploading photos...' : 'Click to upload vehicle photos'}
+                {uploadingImages
+                  ? `Uploading ${uploadingCount} ${uploadingCount === 1 ? 'photo' : 'photos'}...`
+                  : images.length > 0
+                    ? 'Add More Photos (Select Multiple Files)'
+                    : 'Click to Upload Multiple Photos'}
               </span>
-              <span className="text-xs text-[var(--color-muted)] mt-0.5">
-                Select multiple JPEG, PNG, or WebP files (max 10 MB each)
+              <span className="text-xs text-[var(--color-muted)] mt-0.5 text-center">
+                Select multiple JPEG, PNG, WebP, or AVIF photos at once or add more in batches (max 10 MB each)
               </span>
               <input
                 type="file"
@@ -225,6 +263,31 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
               />
             </label>
 
+            {/* Optional direct photo URL input */}
+            <div className="mt-2.5 flex items-center gap-2">
+              <input
+                type="url"
+                value={imageUrlInput}
+                onChange={(e) => setImageUrlInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddImageUrl();
+                  }
+                }}
+                placeholder="Or paste an image URL (https://...) and click Add"
+                className="flex-1 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-xs text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none focus:border-[var(--color-sky-deep)]"
+              />
+              <button
+                type="button"
+                onClick={handleAddImageUrl}
+                className="btn-pop inline-flex items-center gap-1 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-cloudy)] hover:bg-[var(--color-sky-tint)] text-xs font-semibold text-[var(--color-ink)] whitespace-nowrap shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Add URL</span>
+              </button>
+            </div>
+
             {images.length > 0 && (
               <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {images.map((url, idx) => (
@@ -232,8 +295,11 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
                     key={`${url}-${idx}`}
                     className="relative group rounded-lg overflow-hidden border border-[var(--color-border)] bg-[var(--color-cloudy)]"
                   >
-                    <div className="aspect-[4/3]">
+                    <div className="relative aspect-[4/3]">
                       <CarImage src={url} alt={`Uploaded vehicle ${idx + 1}`} />
+                      <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-semibold tabular-nums">
+                        {idx + 1}
+                      </span>
                     </div>
                     <div className="p-1.5 bg-[var(--color-surface)] border-t border-[var(--color-border)] flex items-center justify-between gap-1 text-[11px]">
                       {idx === 0 ? (
@@ -245,17 +311,39 @@ export function CarFormModal({isOpen, editingCar, onClose, onSave}: CarFormModal
                           className="inline-flex items-center gap-0.5 font-medium text-[var(--color-ink)] hover:underline"
                         >
                           <ArrowUp className="w-3 h-3" aria-hidden="true" />
-                          <span>Set Main</span>
+                          <span>Main</span>
                         </button>
                       )}
-                      <button
-                        type="button"
-                        onClick={() => removeImage(idx)}
-                        aria-label={`Remove photo ${idx + 1}`}
-                        className="text-[var(--color-muted)] hover:text-[var(--color-amber-text)] p-0.5"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      <div className="flex items-center gap-0.5">
+                        {idx > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => moveImage(idx, -1)}
+                            aria-label={`Move photo ${idx + 1} left`}
+                            className="text-[var(--color-muted)] hover:text-[var(--color-ink)] p-0.5"
+                          >
+                            <ArrowLeft className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                        {idx < images.length - 1 && (
+                          <button
+                            type="button"
+                            onClick={() => moveImage(idx, 1)}
+                            aria-label={`Move photo ${idx + 1} right`}
+                            className="text-[var(--color-muted)] hover:text-[var(--color-ink)] p-0.5"
+                          >
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => removeImage(idx)}
+                          aria-label={`Remove photo ${idx + 1}`}
+                          className="text-[var(--color-muted)] hover:text-[var(--color-amber-text)] p-0.5"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}

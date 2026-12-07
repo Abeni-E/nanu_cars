@@ -15,6 +15,7 @@ interface Translations {
   footer: {
     taglineSuffix: string;
     contactLocation: string;
+    telegramChannel: string;
     quickLinks: string;
     home: string;
     browseAvailable: string;
@@ -45,13 +46,15 @@ interface Translations {
     selectedLabel: string;
     tapToInspect: string;
     contactTitle: string;
+    contactTitleMobile: string;
     contactSubtitle: string;
+    contactSubtitleMobile: string;
     phoneLabel: string;
-    locationLabel: string;
     hoursLabel: string;
     hoursShort: string;
     callPrefix: string;
     openInquiryForm: string;
+    telegramChannel: string;
   };
   cars: {
     title: string;
@@ -104,6 +107,7 @@ interface Translations {
     callNowPrefix: string;
     sendInquiryTitle: string;
     sendInquirySubtitle: string;
+    sendInquirySubtitleMobile: string;
     inquirySuccessTitle: string;
     inquirySuccessDesc: string;
     sendAnother: string;
@@ -159,6 +163,31 @@ interface Translations {
     statusAvailable: string;
     statusSold: string;
   };
+  setup: {
+    title: string;
+    subtitle: string;
+    progressPrefix: string;
+    of: string;
+    stepsCompleted: string;
+    openSupabase: string;
+    step1Title: string;
+    step1Desc: string;
+    copySchemaBtn: string;
+    copiedLabel: string;
+    viewSql: string;
+    hideSql: string;
+    step2Title: string;
+    step2Desc: string;
+    copySeedBtn: string;
+    step3Title: string;
+    step3Desc: string;
+    step4Title: string;
+    step4Desc: string;
+    step4SecurityNote: string;
+    copyUrlVar: string;
+    copyKeyVar: string;
+    copiedVar: string;
+  };
 }
 
 const DICTIONARY: Record<Language, Translations> = {
@@ -174,7 +203,8 @@ const DICTIONARY: Record<Language, Translations> = {
     },
     footer: {
       taglineSuffix: 'with transparent ETB pricing and dedicated buyer support.',
-      contactLocation: 'Contact & Location',
+      contactLocation: 'Contact',
+      telegramChannel: 'Telegram Channel',
       quickLinks: 'Quick Links',
       home: 'Home',
       browseAvailable: 'Browse Available Cars',
@@ -184,10 +214,9 @@ const DICTIONARY: Record<Language, Translations> = {
       rightsReserved: 'All rights reserved.',
     },
     home: {
-      heroTagline: 'Inspected Imported Vehicles · Bole Road, Addis Ababa',
-      heroTitle: 'Quality Imported Cars, Ready for the Road.',
-      heroSubtitle:
-        'We import carefully inspected sedans, SUVs, and commercial vehicles with clear ETB pricing and straightforward documentation from arrival to handover.',
+      heroTagline: 'Inspected Imported Vehicles',
+      heroTitle: 'Quality Imported Cars.',
+      heroSubtitle: 'Inspected sedans, SUVs, and trucks with clear ETB pricing.',
       browseCars: 'Browse Cars',
       callUs: 'Call Us',
       featuredTitle: 'Featured Vehicles',
@@ -197,45 +226,43 @@ const DICTIONARY: Record<Language, Translations> = {
       noVehiclesSubtitle: 'Sign in to the Admin Dashboard to publish your first imported vehicle.',
       goToAdmin: 'Go to Admin Portal',
       whyChoosePrefix: 'Why Choose',
-      whyChooseSubtitle:
-        'Buying an imported vehicle should feel clear, verifiable, and straightforward from your first call to registration.',
+      whyChooseSubtitle: 'Verified imports, clear ETB pricing, and smooth handover.',
       pillars: {
         inspected: {
-          title: '01. Inspected Imported Vehicles',
-          summary:
-            'Sourced from trusted international markets and checked for mechanical health and verified mileage.',
+          title: '01. Inspected Imports',
+          summary: 'Checked for mechanical health and verified mileage.',
           detail:
-            'Full chassis verification, fluid checks, and exterior/interior condition notes ready before you visit.',
-          ctaLabel: 'Browse inspected cars',
+            'Chassis verification, fluid checks, and condition notes ready before you visit.',
+          ctaLabel: 'Browse cars',
         },
         pricing: {
           title: '02. Transparent ETB Pricing',
-          summary:
-            'Clear prices quoted in Ethiopian Birr with customs duties, taxes, and paperwork explained upfront.',
+          summary: 'Clear Ethiopian Birr prices with duties explained upfront.',
           detail:
-            'No hidden port surcharges—every listed ETB price reflects clear terms upfront.',
-          ctaLabel: 'Compare ETB prices',
+            'No hidden surcharges—every listed ETB price reflects clear terms upfront.',
+          ctaLabel: 'Compare prices',
         },
         support: {
-          title: '03. Support Through Buying',
-          summary:
-            'Guided support from inspection and documentation review through ownership transfer and handover.',
+          title: '03. Buyer Support',
+          summary: 'Guided help from inspection through ownership transfer.',
           detail:
-            'Schedule a showroom test drive or ask our team to walk through transfer documents with you.',
-          ctaLabel: 'Contact our team',
+            'Schedule a showroom test drive or review transfer documents with our team.',
+          ctaLabel: 'Contact us',
         },
       },
       selectedLabel: 'Selected',
       tapToInspect: 'Tap to inspect',
-      contactTitle: 'Visit Our Showroom or Speak With Sales',
+      contactTitle: 'Speak With Sales',
+      contactTitleMobile: 'Contact Sales',
       contactSubtitle:
-        'Call us directly to schedule an inspection, request customs documentation, or ask about any imported vehicle in our inventory.',
+        'Call or message us to schedule an inspection, request documents, or ask about any vehicle.',
+      contactSubtitleMobile: 'Call or message us about any vehicle.',
       phoneLabel: 'Phone',
-      locationLabel: 'Location',
       hoursLabel: 'Hours',
       hoursShort: 'Mon – Sat, 8:30 AM – 6:00 PM',
       callPrefix: 'Call',
       openInquiryForm: 'Open Vehicle Inquiry Form',
+      telegramChannel: 'Telegram Channel',
     },
     cars: {
       title: 'Available Vehicles',
@@ -288,7 +315,8 @@ const DICTIONARY: Record<Language, Translations> = {
       condition: 'Condition',
       callNowPrefix: 'Call Now',
       sendInquiryTitle: 'Send an Inquiry',
-      sendInquirySubtitle: 'Ask about pricing, inspection reports, or schedule a viewing at',
+      sendInquirySubtitle: 'Ask about pricing, inspection reports, or schedule a viewing.',
+      sendInquirySubtitleMobile: 'Ask about pricing or schedule a viewing.',
       inquirySuccessTitle: 'Inquiry Sent Successfully',
       inquirySuccessDesc:
         'Thank you! Our sales team has received your inquiry and will contact you shortly.',
@@ -345,6 +373,37 @@ const DICTIONARY: Record<Language, Translations> = {
       statusAvailable: 'Available',
       statusSold: 'Sold',
     },
+    setup: {
+      title: 'Connect Your Supabase Project',
+      subtitle:
+        'Follow these 4 steps to link your Supabase database, starter inventory, and admin login in AI Studio preview.',
+      progressPrefix: 'Checklist progress:',
+      of: 'of',
+      stepsCompleted: 'steps completed',
+      openSupabase: 'Open Supabase Dashboard',
+      step1Title: '01. Run Database & Storage Schema',
+      step1Desc:
+        'In Supabase, open SQL Editor -> New Query, paste the schema script below, and click Run to create the cars table, inquiries table, Row Level Security, and car-images storage bucket.',
+      copySchemaBtn: 'Copy Schema SQL',
+      copiedLabel: 'Copied',
+      viewSql: 'Preview SQL',
+      hideSql: 'Hide SQL',
+      step2Title: '02. Load Sample Imported Vehicles (Optional)',
+      step2Desc:
+        'Copy and run the sample seed SQL in the same SQL Editor to add 3 inspected vehicles priced in ETB so your showroom has live listings immediately.',
+      copySeedBtn: 'Copy Sample Cars SQL',
+      step3Title: '03. Create Your Admin Login',
+      step3Desc:
+        'Open Authentication -> Users -> Add user -> Create new user in Supabase and save an email and password to sign in at the Admin page.',
+      step4Title: '04. Add Keys to AI Studio Secrets',
+      step4Desc:
+        'In Supabase Project Settings -> API, copy your Project URL and anon public key. Open Settings -> Secrets in AI Studio, add both keys below, and reload the preview.',
+      step4SecurityNote:
+        'Security note: Only use the anon public key—never paste your service_role secret into client environment variables.',
+      copyUrlVar: 'Copy VITE_SUPABASE_URL',
+      copyKeyVar: 'Copy VITE_SUPABASE_ANON_KEY',
+      copiedVar: 'Name copied',
+    },
   },
   am: {
     nav: {
@@ -358,7 +417,8 @@ const DICTIONARY: Record<Language, Translations> = {
     },
     footer: {
       taglineSuffix: 'ግልጽ የብር ዋጋ እና የተሟላ የግዢ ድጋፍ ጋር።',
-      contactLocation: 'አድራሻ እና ስልክ',
+      contactLocation: 'ያግኙን',
+      telegramChannel: 'የቴሌግራም ቻናል',
       quickLinks: 'ፈጣን ማስፈንጠሪያዎች',
       home: 'መነሻ',
       browseAvailable: 'ያሉ መኪናዎችን ይመልከቱ',
@@ -368,10 +428,9 @@ const DICTIONARY: Record<Language, Translations> = {
       rightsReserved: 'መብቱ በህግ የተጠበቀ ነው።',
     },
     home: {
-      heroTagline: 'የተፈተሹ ከውጭ የገቡ መኪናዎች · ቦሌ መንገድ፣ አዲስ አበባ',
-      heroTitle: 'ጥራት ያላቸው ከውጭ የገቡ መኪናዎች፣ ለመንገድ ዝግጁ።',
-      heroSubtitle:
-        'በጥንቃቄ የተፈተሹ ሴዳኖችን፣ ኤስዩቪዎችን እና የንግድ ተሽከርካሪዎችን በግልጽ የብር ዋጋ እና የተሟላ ሰነድ ጋር እናቀርባለን።',
+      heroTagline: 'የተፈተሹ ከውጭ የገቡ መኪናዎች',
+      heroTitle: 'ጥራት ያላቸው መኪናዎች።',
+      heroSubtitle: 'የተፈተሹ ሴዳኖች፣ ኤስዩቪዎች እና የጭነት መኪናዎች በግልጽ የብር ዋጋ።',
       browseCars: 'መኪናዎችን ይመልከቱ',
       callUs: 'ይደውሉልን',
       featuredTitle: 'ተመራጭ መኪናዎች',
@@ -381,42 +440,40 @@ const DICTIONARY: Record<Language, Translations> = {
       noVehiclesSubtitle: 'የመጀመሪያውን መኪና ለመጨመር ወደ አስተዳዳሪ ገጽ ይግቡ።',
       goToAdmin: 'ወደ አስተዳዳሪ ገጽ ይሂዱ',
       whyChoosePrefix: 'ለምን',
-      whyChooseSubtitle:
-        'ከውጭ የገባ መኪና መግዛት ከመጀመሪያው ጥሪ እስከ ባለቤትነት ማስተላለፍ ድረስ ግልጽ እና ቀላል መሆን አለበት።',
+      whyChooseSubtitle: 'የተረጋገጡ መኪናዎች፣ ግልጽ የብር ዋጋ እና ቀላል ርክክብ።',
       pillars: {
         inspected: {
-          title: '01. የተፈተሹ ከውጭ የገቡ መኪናዎች',
-          summary:
-            'ከታመኑ ዓለም አቀፍ ገበያዎች የመጡ እና ለሜካኒካል ብቃት እና ትክክለኛ ኪሎ ሜትር የተፈተሹ።',
-          detail: 'ከመምጣትዎ በፊት የተሟላ የሻሲ ማረጋገጫ፣ የዘይት ፍተሻ እና የሁኔታ ማስታወሻ ዝግጁ ነው።',
-          ctaLabel: 'የተፈተሹ መኪናዎችን ይመልከቱ',
+          title: '01. የተፈተሹ መኪናዎች',
+          summary: 'ለሜካኒካል ብቃት እና ትክክለኛ ኪሎ ሜትር የተፈተሹ።',
+          detail: 'የሻሲ ማረጋገጫ፣ የዘይት ፍተሻ እና የሁኔታ ማስታወሻ ዝግጁ ነው።',
+          ctaLabel: 'መኪናዎችን ይመልከቱ',
         },
         pricing: {
           title: '02. ግልጽ የብር ዋጋ',
-          summary:
-            'ጉምሩክ፣ ቀረጥ እና የሰነድ ወጪዎች በግልጽ ተብራርተው በኢትዮጵያ ብር የቀረበ ዋጋ።',
-          detail: 'ድብቅ ክፍያ የለም—እያንዳንዱ የተዘረዘረ ዋጋ ግልጽ የሆነ አጠቃላይ ውልን ያሳያል።',
+          summary: 'ጉምሩክ እና ቀረጥ በግልጽ ተብራርተው የቀረበ ዋጋ።',
+          detail: 'ድብቅ ክፍያ የለም—እያንዳንዱ ዋጋ ግልጽ ውልን ያሳያል።',
           ctaLabel: 'ዋጋዎችን ያነጻጽሩ',
         },
         support: {
           title: '03. የግዢ ድጋፍ',
-          summary:
-            'ከመኪና ፍተሻ እና ሰነድ ግምገማ እስከ ስም ማዞር እና ርክክብ ድረስ ሙሉ ድጋፍ።',
-          detail: 'የሙከራ መንዳት ቀጠሮ ይያዙ ወይም የባለቤትነት ሰነዶችን ከቡድናችን ጋር ይገምግሙ።',
-          ctaLabel: 'ቡድናችንን ያግኙ',
+          summary: 'ከፍተሻ እስከ ስም ማዞር እና ርክክብ ድረስ ሙሉ ድጋፍ።',
+          detail: 'የሙከራ መንዳት ቀጠሮ ይያዙ ወይም ሰነዶችን ከቡድናችን ጋር ይገምግሙ።',
+          ctaLabel: 'ያግኙን',
         },
       },
       selectedLabel: 'ተመርጧል',
       tapToInspect: 'ለመመልከት ይንኩ',
-      contactTitle: 'ማሳያ ቤታችንን ይጎብኙ ወይም ከሽያጭ ክፍል ጋር ይነጋገሩ',
+      contactTitle: 'ከሽያጭ ክፍል ጋር ይነጋገሩ',
+      contactTitleMobile: 'ሽያጭ ክፍልን ያግኙ',
       contactSubtitle:
-        'ፍተሻ ለመያዝ፣ የጉምሩክ ሰነዶችን ለመጠየቅ ወይም ስለ ማንኛውም መኪና ለመጠየቅ በቀጥታ ይደውሉልን።',
+        'ፍተሻ ለመያዝ፣ ሰነዶችን ለመጠየቅ ወይም ስለ ማንኛውም መኪና ለመጠየቅ ይደውሉልን።',
+      contactSubtitleMobile: 'ስለ ማንኛውም መኪና ይደውሉ ወይም ይጠይቁ።',
       phoneLabel: 'ስልክ',
-      locationLabel: 'አድራሻ',
       hoursLabel: 'የሥራ ሰዓት',
       hoursShort: 'ሰኞ – ቅዳሜ፣ ከ2:30 – 12:00',
       callPrefix: 'ይደውሉ',
       openInquiryForm: 'የመኪና መጠየቂያ ቅጽ ይክፈቱ',
+      telegramChannel: 'የቴሌግራም ቻናል',
     },
     cars: {
       title: 'ያሉ መኪናዎች',
@@ -468,7 +525,8 @@ const DICTIONARY: Record<Language, Translations> = {
       condition: 'ሁኔታ',
       callNowPrefix: 'አሁን ይደውሉ',
       sendInquiryTitle: 'ጥያቄ ይላኩ',
-      sendInquirySubtitle: 'ስለ ዋጋ፣ የፍተሻ ሪፖርት ወይም የእይታ ቀጠሮ ይጠይቁ በ',
+      sendInquirySubtitle: 'ስለ ዋጋ፣ የፍተሻ ሪፖርት ወይም የእይታ ቀጠሮ ይጠይቁ።',
+      sendInquirySubtitleMobile: 'ስለ ዋጋ ወይም የእይታ ቀጠሮ ይጠይቁ።',
       inquirySuccessTitle: 'ጥያቄዎ በተሳካ ሁኔታ ተልኳል',
       inquirySuccessDesc: 'እናመሰግናለን! የሽያጭ ቡድናችን ጥያቄዎን ተቀብሏል፤ በቅርቡ ያገኝዎታል።',
       sendAnother: 'ሌላ መልእክት ይላኩ',
@@ -523,6 +581,37 @@ const DICTIONARY: Record<Language, Translations> = {
       colDate: 'ቀን',
       statusAvailable: 'ይገኛል',
       statusSold: 'ተሽጧል',
+    },
+    setup: {
+      title: 'የSupabase ፕሮጀክትዎን ያገናኙ',
+      subtitle:
+        'በAI Studio ቅድመ-እይታ ውስጥ የSupabase ዳታቤዝ፣ የመነሻ መኪናዎች እና የአስተዳዳሪ መግቢያ ለማገናኘት እነዚህን 4 ደረጃዎች ይከተሉ።',
+      progressPrefix: 'የሂደት ሁኔታ፡',
+      of: 'ከ',
+      stepsCompleted: 'ደረጃዎች ተጠናቀዋል',
+      openSupabase: 'Supabase Dashboard ይክፈቱ',
+      step1Title: '01. የዳታቤዝ እና የማከማቻ ቅንብር SQL ያስኪዱ',
+      step1Desc:
+        'በSupabase ውስጥ SQL Editor -> New Query ይክፈቱ፤ ከታች ያለውን Schema SQL ገልብጠው Run የሚለውን ይጫኑ (cars፣ inquiries፣ RLS እና car-images ይፈጠራሉ)።',
+      copySchemaBtn: 'Schema SQL ቅዳ',
+      copiedLabel: 'ተቀድቷል',
+      viewSql: 'SQL አሳይ',
+      hideSql: 'SQL ደብቅ',
+      step2Title: '02. የናሙና መኪናዎችን ያስገቡ (አማራጭ)',
+      step2Desc:
+        'በማሳያ ቤቱ ላይ ወዲያውኑ 3 በብር የተተመኑ መኪናዎችን ለማየት ከታች ያለውን የናሙና SQL በSQL Editor ውስጥ ገልብጠው ያስኪዱ።',
+      copySeedBtn: 'የናሙና መኪና SQL ቅዳ',
+      step3Title: '03. የአስተዳዳሪ መለያ ይፍጠሩ',
+      step3Desc:
+        'በSupabase Authentication -> Users -> Add user -> Create new user በመግባት በአስተዳዳሪ ገጹ መግቢያ የሚጠቀሙበትን ኢሜይል እና የይለፍ ቃል ይፍጠሩ።',
+      step4Title: '04. ቁልፎቹን በAI Studio Secrets ያስቀምጡ',
+      step4Desc:
+        'በSupabase Project Settings -> API ውስጥ Project URL እና anon public ቁልፍን ይቅዱ። ከዚያ በAI Studio Settings -> Secrets ውስጥ ሁለቱንም ስሞች ጨምረው ገጹን ያድሱ።',
+      step4SecurityNote:
+        'የደህንነት ማሳሰቢያ፡ anon public ቁልፍን ብቻ ይጠቀሙ፤ service_role ሚስጥራዊ ቁልፍን በፍጹም አያስገቡ።',
+      copyUrlVar: 'VITE_SUPABASE_URL ቅዳ',
+      copyKeyVar: 'VITE_SUPABASE_ANON_KEY ቅዳ',
+      copiedVar: 'ስሙ ተቀድቷል',
     },
   },
 };

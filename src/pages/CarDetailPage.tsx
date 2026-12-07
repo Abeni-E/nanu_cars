@@ -6,7 +6,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import {type FormEvent, useEffect, useState} from 'react';
+import {type FormEvent, type TouchEvent, useEffect, useRef, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {CarImage} from '../components/CarImage';
 import {PopLink} from '../components/PopLink';
@@ -23,6 +23,7 @@ export function CarDetailPage() {
   const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
   const [error, setError] = useState<string | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   // Inquiry form state
   const [name, setName] = useState('');
@@ -170,6 +171,23 @@ export function CarDetailPage() {
     setActiveImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null || images.length <= 1) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 35) return;
+    if (delta > 0) {
+      handlePrevImage();
+    } else {
+      handleNextImage();
+    }
+  };
+
   return (
     <div className="bg-[var(--color-cloudy)] min-h-screen">
       {/* Blue-Black Breadcrumb Strip */}
@@ -194,7 +212,23 @@ export function CarDetailPage() {
           <div className="lg:col-span-7 space-y-6">
             {/* Photo Gallery */}
             <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-3 sm:p-4">
-              <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-[var(--color-cloudy)]">
+              <div
+                tabIndex={images.length > 1 ? 0 : undefined}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                onKeyDown={(e) => {
+                  if (images.length <= 1) return;
+                  if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    handlePrevImage();
+                  } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    handleNextImage();
+                  }
+                }}
+                aria-label={`${car.year} ${fullName} photo gallery`}
+                className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-[var(--color-cloudy)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)]"
+              >
                 <CarImage
                   src={images[activeImageIndex]}
                   alt={`${car.year} ${fullName} — Photo ${activeImageIndex + 1}`}
@@ -219,6 +253,9 @@ export function CarDetailPage() {
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/75 text-white text-xs font-semibold tabular-nums">
+                      {activeImageIndex + 1} / {images.length}
+                    </span>
                   </>
                 )}
               </div>
@@ -349,17 +386,20 @@ export function CarDetailPage() {
             {/* Inquiry Form Card */}
             <div
               id="inquiry-form"
-              className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-6"
+              className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-4 sm:p-6"
             >
-              <h2 className="text-lg font-semibold text-[var(--color-ink)]">
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--color-ink)]">
                 {t.detail.sendInquiryTitle}
               </h2>
-              <p className="mt-1 text-xs text-[var(--color-muted)]">
-                {t.detail.sendInquirySubtitle} {COMPANY_CONFIG.locationShort}.
+              <p className="sm:hidden mt-0.5 text-xs text-[var(--color-muted)]">
+                {t.detail.sendInquirySubtitleMobile}
+              </p>
+              <p className="hidden sm:block mt-1 text-xs text-[var(--color-muted)]">
+                {t.detail.sendInquirySubtitle}
               </p>
 
               {submitSuccess ? (
-                <div className="mt-5 p-4 rounded-lg bg-[var(--color-sky-tint)] border border-[var(--color-sky-deep)] flex items-start gap-3">
+                <div className="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-lg bg-[var(--color-sky-tint)] border border-[var(--color-sky-deep)] flex items-start gap-3">
                   <CheckCircle2
                     className="w-5 h-5 text-[var(--color-ink)] shrink-0 mt-0.5"
                     aria-hidden="true"
@@ -381,7 +421,7 @@ export function CarDetailPage() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleInquirySubmit} className="mt-5 space-y-4">
+                <form onSubmit={handleInquirySubmit} className="mt-3.5 sm:mt-5 space-y-3 sm:space-y-4">
                   {submitError && (
                     <div
                       role="alert"
@@ -405,11 +445,11 @@ export function CarDetailPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t.detail.namePlaceholder}
-                      className="w-full h-10 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-sky-deep)]"
+                      className="w-full h-9 sm:h-10 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-sky-deep)]"
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                     <div>
                       <label
                         htmlFor="inquiry-phone"
@@ -424,7 +464,7 @@ export function CarDetailPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+251 9..."
-                        className="w-full h-10 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] tabular-nums focus:outline-none focus:border-[var(--color-sky-deep)]"
+                        className="w-full h-9 sm:h-10 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] tabular-nums focus:outline-none focus:border-[var(--color-sky-deep)]"
                       />
                     </div>
                     <div>
@@ -441,7 +481,7 @@ export function CarDetailPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full h-10 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-sky-deep)]"
+                        className="w-full h-9 sm:h-10 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-sky-deep)]"
                       />
                     </div>
                   </div>
@@ -456,20 +496,20 @@ export function CarDetailPage() {
                     <textarea
                       id="inquiry-message"
                       required
-                      rows={4}
+                      rows={3}
                       value={message}
                       onChange={(e) => {
                         setMessageEdited(true);
                         setMessage(e.target.value);
                       }}
-                      className="w-full p-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] leading-relaxed focus:outline-none focus:border-[var(--color-sky-deep)]"
+                      className="w-full p-2.5 sm:p-3 sm:min-h-[112px] rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm text-[var(--color-ink)] leading-relaxed focus:outline-none focus:border-[var(--color-sky-deep)]"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-pop w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--color-amber)] hover:bg-[var(--color-amber-hover)] disabled:opacity-60 text-[var(--color-ink)] text-sm font-bold"
+                    className="btn-pop w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-lg bg-[var(--color-amber)] hover:bg-[var(--color-amber-hover)] disabled:opacity-60 text-[var(--color-ink)] text-sm font-bold"
                   >
                     <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{submitting ? t.detail.sending : t.detail.sendInquiryBtn}</span>

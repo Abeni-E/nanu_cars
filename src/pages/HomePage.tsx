@@ -1,7 +1,15 @@
-import {ArrowRight, CheckCircle2, Clock, MapPin, Phone, ShieldCheck, Wallet} from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Phone,
+  Send,
+  ShieldCheck,
+  Wallet,
+} from 'lucide-react';
 import {motion, MotionConfig} from 'motion/react';
 import {useEffect, useState} from 'react';
-import {CarCard} from '../components/CarCard';
+import {StaggeredCarGrid} from '../components/CarCard';
 import {CarImage} from '../components/CarImage';
 import {PopLink} from '../components/PopLink';
 import {SetupNotice} from '../components/SetupNotice';
@@ -76,9 +84,8 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Hero Section — Car Photo Positioned Up & Behind the Text */}
+      {/* Hero Section — Compact Copy, Car Photo Behind Text */}
       <section className="relative overflow-hidden bg-[var(--color-sky)] border-b border-[var(--color-sky-deep)]">
-        {/* Background Car Photo */}
         <div className="absolute inset-0 pointer-events-none">
           <CarImage
             src={HERO_IMAGE_PATH}
@@ -96,34 +103,34 @@ export function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
-          <div className="max-w-xl">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-14">
+          <div className="max-w-lg">
             <p className="text-xs sm:text-sm font-semibold text-[var(--color-on-sky-muted)] tracking-wide">
               {t.home.heroTagline}
             </p>
             <h1
-              className="mt-2 font-extrabold tracking-tight text-white leading-[1.12] [text-wrap:balance]"
-              style={{fontSize: 'clamp(1.85rem, 3.4vw, 2.85rem)'}}
+              className="mt-1.5 font-extrabold tracking-tight text-white leading-[1.12] [text-wrap:balance]"
+              style={{fontSize: 'clamp(1.75rem, 3.2vw, 2.65rem)'}}
             >
               {t.home.heroTitle}
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-white/90 leading-relaxed max-w-lg">
+            <p className="mt-2.5 text-xs sm:text-base text-white/90 leading-relaxed max-w-md">
               {t.home.heroSubtitle}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <PopLink
                 to="/cars"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--color-amber)] hover:bg-[var(--color-amber-hover)] text-[var(--color-ink)] text-sm font-bold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[var(--color-amber)] hover:bg-[var(--color-amber-hover)] text-[var(--color-ink)] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>{t.home.browseCars}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </PopLink>
               <a
                 href={COMPANY_CONFIG.phoneHref}
-                className="btn-pop inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--color-surface)] hover:bg-[var(--color-cloudy)] text-[var(--color-ink)] border border-[var(--color-sky-deep)] text-sm font-semibold whitespace-nowrap shrink-0"
+                className="btn-pop inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[var(--color-surface)] hover:bg-[var(--color-cloudy)] text-[var(--color-ink)] border border-[var(--color-sky-deep)] text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0"
               >
-                <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                 <span>{t.home.callUs}</span>
               </a>
             </div>
@@ -131,21 +138,21 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Cars Section — Secondary Light Neutral */}
-      <section className="bg-[var(--color-cloudy)] py-14 sm:py-18">
+      {/* Featured Cars Section — 2-Column Offset Grid with Empty Placeholders */}
+      <section className="bg-[var(--color-cloudy)] py-10 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-ink)]">
+              <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--color-ink)]">
                 {t.home.featuredTitle}
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-[var(--color-muted)]">
+              <p className="mt-1 text-xs sm:text-base text-[var(--color-muted)]">
                 {t.home.featuredSubtitle}
               </p>
             </div>
             <PopLink
               to="/cars"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-[var(--color-amber-text)] hover:bg-[var(--color-amber-tint)] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-[var(--color-amber-text)] hover:bg-[var(--color-amber-tint)] whitespace-nowrap shrink-0 w-fit"
             >
               <span>{t.home.browseAllCars}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -155,23 +162,43 @@ export function HomePage() {
           {!isSupabaseConfigured ? (
             <SetupNotice />
           ) : loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[0, 1, 2].map((idx) => (
-                <div
-                  key={idx}
-                  className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden animate-pulse"
-                >
-                  <div className="aspect-[4/3] bg-[var(--color-sky-tint)]" />
-                  <div className="p-5 space-y-3">
-                    <div className="h-3 w-2/3 bg-[var(--color-cloudy)] rounded" />
-                    <div className="h-5 w-3/4 bg-[var(--color-cloudy)] rounded" />
-                    <div className="pt-3 border-t border-[var(--color-border)] flex justify-between">
-                      <div className="h-5 w-1/3 bg-[var(--color-cloudy)] rounded" />
-                      <div className="h-4 w-1/4 bg-[var(--color-cloudy)] rounded" />
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-6 items-start pb-6 sm:pb-10">
+              <div className="flex flex-col gap-3.5 sm:gap-6">
+                {[0, 2, 4].map((idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden animate-pulse"
+                  >
+                    <div className="aspect-[4/3] bg-[var(--color-sky-tint)]" />
+                    <div className="p-3 sm:p-5 space-y-2.5">
+                      <div className="h-3 w-2/3 bg-[var(--color-cloudy)] rounded" />
+                      <div className="h-4 sm:h-5 w-3/4 bg-[var(--color-cloudy)] rounded" />
+                      <div className="pt-2.5 border-t border-[var(--color-border)] flex justify-between">
+                        <div className="h-4 w-1/3 bg-[var(--color-cloudy)] rounded" />
+                        <div className="h-3 w-1/5 bg-[var(--color-cloudy)] rounded" />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+              <div className="flex flex-col gap-3.5 sm:gap-6 mt-6 sm:mt-10">
+                {[1, 3, 5].map((idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden animate-pulse"
+                  >
+                    <div className="aspect-[4/3] bg-[var(--color-sky-tint)]" />
+                    <div className="p-3 sm:p-5 space-y-2.5">
+                      <div className="h-3 w-2/3 bg-[var(--color-cloudy)] rounded" />
+                      <div className="h-4 sm:h-5 w-3/4 bg-[var(--color-cloudy)] rounded" />
+                      <div className="pt-2.5 border-t border-[var(--color-border)] flex justify-between">
+                        <div className="h-4 w-1/3 bg-[var(--color-cloudy)] rounded" />
+                        <div className="h-3 w-1/5 bg-[var(--color-cloudy)] rounded" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : error ? (
             <SetupNotice
@@ -194,32 +221,28 @@ export function HomePage() {
               </PopLink>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredCars.map((car) => (
-                <CarCard key={car.id} car={car} />
-              ))}
-            </div>
+            <StaggeredCarGrid cars={featuredCars} minSlots={6} />
           )}
         </div>
       </section>
 
-      {/* Why Choose Us / About Us Section — Compact Black Cards with Glowing Orange Outline */}
+      {/* Why Choose Us / About Us Section — Compact on Mobile, Concise Text */}
       <section
         id="why-choose-us"
-        className="bg-[var(--color-sky)] border-y border-[var(--color-sky-deep)] py-10 sm:py-14 overflow-x-hidden"
+        className="bg-[var(--color-sky)] border-y border-[var(--color-sky-deep)] py-7 sm:py-12 overflow-x-hidden"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-6 sm:mb-8">
-            <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--color-on-sky)]">
+          <div className="max-w-xl mb-4 sm:mb-7">
+            <h2 className="text-lg sm:text-3xl font-bold tracking-tight text-[var(--color-on-sky)]">
               {t.home.whyChoosePrefix} {COMPANY_CONFIG.name}
             </h2>
-            <p className="mt-1.5 text-xs sm:text-base text-[var(--color-on-sky-muted)]">
+            <p className="mt-1 text-xs sm:text-base text-[var(--color-on-sky-muted)]">
               {t.home.whyChooseSubtitle}
             </p>
           </div>
 
           <MotionConfig reducedMotion="user">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-5">
               {whyChoosePillars.map((pillar, index) => {
                 const Icon = pillar.icon;
                 const isSelected = activePillarId === pillar.id;
@@ -246,44 +269,44 @@ export function HomePage() {
                         setActivePillarId(pillar.id);
                       }
                     }}
-                    className={`rounded-xl p-4 sm:p-5 bg-black text-white cursor-pointer transition-[border-color,box-shadow] duration-200 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F57C00] ${
+                    className={`rounded-xl p-3 sm:p-4 bg-black text-white cursor-pointer transition-[border-color,box-shadow] duration-200 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F57C00] ${
                       isSelected
                         ? 'border border-[#FB923C] shadow-[0_0_24px_rgba(245,124,0,0.72),inset_0_0_10px_rgba(245,124,0,0.18)]'
                         : 'border border-[#F57C00]/80 shadow-[0_0_14px_rgba(245,124,0,0.38)] hover:border-[#FB923C] hover:shadow-[0_0_22px_rgba(245,124,0,0.65)]'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-[#14213D] border border-[#F57C00]/75 shadow-[0_0_10px_rgba(245,124,0,0.35)] flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4 text-[#FDBA74]" aria-hidden="true" />
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-md bg-[#14213D] border border-[#F57C00]/75 shadow-[0_0_10px_rgba(245,124,0,0.35)] flex items-center justify-center shrink-0">
+                          <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FDBA74]" aria-hidden="true" />
                         </div>
-                        <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">
+                        <h3 className="text-xs sm:text-base font-semibold text-white leading-snug">
                           {pillar.title}
                         </h3>
                       </div>
 
-                      <p className="mt-2.5 text-xs sm:text-sm text-white/85 leading-relaxed">
+                      <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-sm text-white/85 leading-snug sm:leading-relaxed">
                         {pillar.summary}
                       </p>
 
                       {isSelected && (
-                        <p className="mt-2.5 pt-2.5 border-t border-white/15 text-xs text-white/90 leading-relaxed">
+                        <p className="hidden sm:block mt-2 pt-2 border-t border-white/15 text-xs text-white/90 leading-relaxed">
                           {pillar.detail}
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-xs font-semibold gap-2">
+                    <div className="mt-2 sm:mt-3 pt-2 border-t border-white/15 flex items-center justify-between text-[11px] sm:text-xs font-semibold gap-2">
                       <span className="text-[#FDBA74]">
                         {isSelected ? t.home.selectedLabel : t.home.tapToInspect}
                       </span>
                       <PopLink
                         to={pillar.ctaTo}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-white hover:text-[#FDBA74] hover:bg-white/10"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-white hover:text-[#FDBA74] hover:bg-white/10"
                       >
                         <span>{pillar.ctaLabel}</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                       </PopLink>
                     </div>
                   </motion.div>
@@ -294,21 +317,28 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Contact Section — Outer Light Grey, Inner Deep Navy */}
-      <section id="contact" className="bg-[var(--color-cloudy)] py-14 sm:py-18">
+      {/* Contact & Inquiry Section — Smaller & Less Text on Mobile, Inner Navy Box */}
+      <section id="contact" className="bg-[var(--color-cloudy)] py-8 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="bg-[var(--color-sky)] border border-[var(--color-sky-deep)] rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <div className="bg-[var(--color-sky)] border border-[var(--color-sky-deep)] rounded-xl p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+            <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
+              <h2 className="sm:hidden text-lg font-bold tracking-tight text-white">
+                {t.home.contactTitleMobile}
+              </h2>
+              <h2 className="hidden sm:block text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 {t.home.contactTitle}
               </h2>
-              <p className="text-sm sm:text-base text-[var(--color-on-sky-muted)] leading-relaxed max-w-xl">
+
+              <p className="sm:hidden text-xs text-[var(--color-on-sky-muted)] leading-snug">
+                {t.home.contactSubtitleMobile}
+              </p>
+              <p className="hidden sm:block text-sm sm:text-base text-[var(--color-on-sky-muted)] leading-relaxed max-w-xl">
                 {t.home.contactSubtitle}
               </p>
 
-              <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                <div className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[var(--color-amber)] mt-1 shrink-0" aria-hidden="true" />
+              <div className="pt-1 sm:pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm max-w-md">
+                <div className="flex items-start gap-2">
+                  <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--color-amber)] mt-0.5 sm:mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-white">{t.home.phoneLabel}</p>
                     <a
@@ -320,15 +350,7 @@ export function HomePage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[var(--color-amber)] mt-1 shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="font-semibold text-white">{t.home.locationLabel}</p>
-                    <p className="text-[var(--color-on-sky-muted)]">{COMPANY_CONFIG.locationShort}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
+                <div className="hidden sm:flex items-start gap-2">
                   <Clock className="w-4 h-4 text-[var(--color-amber)] mt-1 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-white">{t.home.hoursLabel}</p>
@@ -338,23 +360,34 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <div className="lg:col-span-5 flex flex-col gap-2.5 sm:gap-3 items-stretch sm:items-start lg:items-end">
               <a
                 href={COMPANY_CONFIG.phoneHref}
-                className="btn-pop w-full sm:w-auto lg:w-64 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[var(--color-amber)] hover:bg-[var(--color-amber-hover)] text-[var(--color-ink)] text-sm font-bold whitespace-nowrap"
+                className="btn-pop w-full sm:w-auto lg:w-64 inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-lg bg-[var(--color-amber)] hover:bg-[var(--color-amber-hover)] text-[var(--color-ink)] text-xs sm:text-sm font-bold whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
                   {t.home.callPrefix} {COMPANY_CONFIG.phoneDisplay}
                 </span>
               </a>
+
               <PopLink
                 to={inquiryLink}
-                className="w-full sm:w-auto lg:w-64 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-black hover:bg-[#111111] text-white border border-white/25 text-sm font-semibold whitespace-nowrap"
+                className="w-full sm:w-auto lg:w-64 inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-lg bg-black hover:bg-[#111111] text-white border border-white/25 text-xs sm:text-sm font-semibold whitespace-nowrap"
               >
                 <span>{t.home.openInquiryForm}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </PopLink>
+
+              <a
+                href={COMPANY_CONFIG.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pop self-center lg:self-end inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-sky-deep)] hover:bg-black text-white border border-white/20 text-[11px] sm:text-xs font-semibold whitespace-nowrap"
+              >
+                <Send className="w-3 h-3 text-[var(--color-amber)] shrink-0" aria-hidden="true" />
+                <span>{t.home.telegramChannel}</span>
+              </a>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import {RotateCcw, Search} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
-import {CarCard} from '../components/CarCard';
+import {StaggeredCarGrid} from '../components/CarCard';
 import {SetupNotice} from '../components/SetupNotice';
 import {useLanguage} from '../i18n/LanguageContext';
 import {fetchAvailableCars, isSupabaseConfigured} from '../lib/supabase';
@@ -285,23 +285,43 @@ export function CarsPage() {
           {!isSupabaseConfigured ? (
             <SetupNotice />
           ) : loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[0, 1, 2, 3, 4, 5].map((idx) => (
-                <div
-                  key={idx}
-                  className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden animate-pulse"
-                >
-                  <div className="aspect-[4/3] bg-[var(--color-sky-tint)]" />
-                  <div className="p-5 space-y-3">
-                    <div className="h-3 w-2/3 bg-[var(--color-cloudy)] rounded" />
-                    <div className="h-5 w-3/4 bg-[var(--color-cloudy)] rounded" />
-                    <div className="pt-3 border-t border-[var(--color-border)] flex justify-between">
-                      <div className="h-5 w-1/3 bg-[var(--color-cloudy)] rounded" />
-                      <div className="h-4 w-1/4 bg-[var(--color-cloudy)] rounded" />
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-6 items-start pb-6 sm:pb-10">
+              <div className="flex flex-col gap-3.5 sm:gap-6">
+                {[0, 2, 4].map((idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden animate-pulse"
+                  >
+                    <div className="aspect-[4/3] bg-[var(--color-sky-tint)]" />
+                    <div className="p-3 sm:p-5 space-y-2.5">
+                      <div className="h-3 w-2/3 bg-[var(--color-cloudy)] rounded" />
+                      <div className="h-4 sm:h-5 w-3/4 bg-[var(--color-cloudy)] rounded" />
+                      <div className="pt-2.5 border-t border-[var(--color-border)] flex justify-between">
+                        <div className="h-4 w-1/3 bg-[var(--color-cloudy)] rounded" />
+                        <div className="h-3 w-1/5 bg-[var(--color-cloudy)] rounded" />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+              <div className="flex flex-col gap-3.5 sm:gap-6 mt-6 sm:mt-10">
+                {[1, 3, 5].map((idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden animate-pulse"
+                  >
+                    <div className="aspect-[4/3] bg-[var(--color-sky-tint)]" />
+                    <div className="p-3 sm:p-5 space-y-2.5">
+                      <div className="h-3 w-2/3 bg-[var(--color-cloudy)] rounded" />
+                      <div className="h-4 sm:h-5 w-3/4 bg-[var(--color-cloudy)] rounded" />
+                      <div className="pt-2.5 border-t border-[var(--color-border)] flex justify-between">
+                        <div className="h-4 w-1/3 bg-[var(--color-cloudy)] rounded" />
+                        <div className="h-3 w-1/5 bg-[var(--color-cloudy)] rounded" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : error ? (
             <SetupNotice
@@ -327,11 +347,10 @@ export function CarsPage() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCars.map((car) => (
-                <CarCard key={car.id} car={car} />
-              ))}
-            </div>
+            <StaggeredCarGrid
+              cars={filteredCars}
+              minSlots={hasActiveFilters ? 0 : 6}
+            />
           )}
         </div>
       </section>

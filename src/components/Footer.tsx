@@ -1,4 +1,4 @@
-import {MapPin, Phone} from 'lucide-react';
+import {Phone, Send} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {COMPANY_CONFIG} from '../config/company';
 import {useLanguage} from '../i18n/LanguageContext';
@@ -38,10 +38,17 @@ export function Footer() {
               <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{COMPANY_CONFIG.phoneDisplay}</span>
             </a>
-            <p className="flex items-start gap-2 text-white/80">
-              <MapPin className="w-4 h-4 text-[var(--color-amber)] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{COMPANY_CONFIG.location}</span>
-            </p>
+            <a
+              href={COMPANY_CONFIG.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[var(--color-amber)] hover:text-white hover:underline font-semibold pt-0.5"
+            >
+              <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {t.footer.telegramChannel} ({COMPANY_CONFIG.telegramHandle})
+              </span>
+            </a>
           </div>
 
           <div className="space-y-2.5 text-sm">
@@ -58,9 +65,6 @@ export function Footer() {
               <Link to="/#contact" className="hover:text-[var(--color-amber)] hover:underline w-fit">
                 {t.footer.contactInquiries}
               </Link>
-              <Link to="/admin" className="hover:text-[var(--color-amber)] hover:underline w-fit">
-                {t.footer.adminDashboard}
-              </Link>
             </div>
           </div>
         </div>
@@ -71,7 +75,15 @@ export function Footer() {
             <span className="text-[var(--color-amber)] font-semibold">{COMPANY_CONFIG.name}</span>.{' '}
             {t.footer.rightsReserved}
           </p>
-          <p>{t.footer.hours}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span>{t.footer.hours}</span>
+            <Link
+              to="/admin"
+              className="text-white/75 hover:text-[var(--color-amber)] hover:underline font-medium"
+            >
+              {t.footer.adminDashboard}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

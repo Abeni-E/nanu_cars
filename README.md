@@ -11,18 +11,19 @@ A fast, responsive car import and sales website built with React, TypeScript, Ta
 
 ## Setup Instructions
 
-### 1. Create a Supabase Project
-1. Create a new project in [Supabase](https://supabase.com/).
-2. Open **SQL Editor -> New Query**, paste the contents of `supabase/schema.sql`, and run it.
+### 1. Set Up Your Supabase Database & Storage
+1. Open your project in [Supabase](https://supabase.com/).
+2. Open **SQL Editor -> New Query**, paste the contents of `supabase/schema.sql`, and click **Run**.
    - Creates `cars` and `inquiries` tables with Row Level Security (RLS).
    - Creates the public `car-images` Storage bucket with authenticated-only write access.
+3. *(Optional)* Run `supabase/seed.sql` in **SQL Editor -> New Query** to populate 3 sample imported vehicles in ETB.
 
 ### 2. Create an Admin User
 1. In your Supabase dashboard, go to **Authentication -> Users**.
 2. Click **Add user -> Create new user** and enter the admin email and password you will use at `/admin`.
 
-### 3. Configure Environment Variables
-Add your Supabase Project URL and public anon key (found in **Project Settings -> API**):
+### 3. Configure Environment Variables (AI Studio Secrets or `.env`)
+Copy your **Project URL** and **`anon` `public` key** from Supabase **Project Settings -> API** (never use the `service_role` secret), and add them in AI Studio **Settings -> Secrets** (or `.env.local` for local dev):
 
 ```env
 VITE_SUPABASE_URL="https://your-project-ref.supabase.co"
